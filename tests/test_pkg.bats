@@ -19,6 +19,8 @@ teardown() { [ -n "$WORK" ] && rm -rf "$WORK"; }
   echo "$files" | grep -q 'usr/local/mavergreen/1password/bin/op$'
   echo "$files" | grep -q 'usr/local/mavergreen/1password/share/porthole/presets/1password.conf$'
   echo "$files" | grep -q 'usr/local/mavergreen/1password/share/porthole/presets/1password.menu.json$'
+  echo "$files" | grep -q 'presets/1password.assets/install-about.py$'
+  echo "$files" | grep -q 'presets/1password.assets/porthole-about.cjs$'
   echo "$files" | grep -q 'usr/local/mavergreen/1password/mavergreen.plist$'
   if echo "$files" | grep -q 'usr/local/bin/'; then false; fi
 }
@@ -59,7 +61,7 @@ assert m["allowed_extensions"] == ["{d634138d-c276-4fc8-924b-40a0ea21d284}"], m'
 }
 
 @test "the package requires a Porthole with the engine tools its op, bridge and preset use" {
-  grep -qF -- "--requires 'porthole>=20261205.1'" "$REPO/packaging/macos/build_pkg.sh"
+  grep -qF -- "--requires 'porthole>=20261205.2'" "$REPO/packaging/macos/build_pkg.sh"
 }
 
 @test "no hand-written requirement check is left to drift" {
@@ -149,6 +151,9 @@ assert m["allowed_extensions"] == ["{d634138d-c276-4fc8-924b-40a0ea21d284}"], m'
     materialize "$REPO/1password.conf" --apps-dir "$WORK/apps"
   [ -d "$WORK/apps/Linux 1Password.app" ]
   [ -f "$WORK/apps/Linux 1Password.app/Contents/Resources/menu.json" ]
+  local context="$WORK/apps/Linux 1Password.app/Contents/Resources/1password"
+  [ -f "$context/preset-assets/porthole-about.cjs" ]
+  grep -q 'RUN python3 /usr/local/share/porthole/preset-assets/install-about.py' "$context/Dockerfile"
   [ -x "$WORK/apps/Linux 1Password.app/Contents/Resources/bin/1password" ]
   [ -x "$WORK/apps/Linux 1Password.app/Contents/Resources/bin/porthole-recover-watch" ]   # bundled watcher
   # runs its OWN engine binary in place (distinct app), not `open` of a shared Porthole.app
