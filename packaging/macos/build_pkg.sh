@@ -26,6 +26,7 @@ install -m 0644 "$REPO/1password.conf"      "$T/share/porthole/presets/1password
 # The release's version is part of the app's recipe: installing a release rebuilds the Linux app.
 printf 'APP_VERSION=%s\n' "$VERSION" >> "$T/share/porthole/presets/1password.conf"
 install -m 0644 "$REPO/1password.menu.json" "$T/share/porthole/presets/1password.menu.json"
+cp -R "$REPO/1password.assets" "$T/share/porthole/presets/1password.assets"
 install -m 0755 "$REPO/bin/op"              "$T/bin/op"
 install -m 0755 "$HERE/op-browser-bridge"   "$T/libexec/op-browser-bridge"
 # 1Password's browser allowlist template; the postinstall puts it at /etc/1password/ only if absent.
