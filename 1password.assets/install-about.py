@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# platform: host-agnostic
 """Add the optional About action to a compatible 1Password Electron bundle."""
 
 import hashlib
