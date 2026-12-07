@@ -14,6 +14,7 @@ conf() { ( . "$REPO/1password.conf"; eval "printf '%s' \"\$$1\"" ); }
 @test "op is 1Password's own CLI, run in the app's container" {
   [ "$(conf CLI)" = op ]
   [ "$(conf CLI_op)" = /usr/bin/op ]
+  [ "$(conf CLI_op_SESSION)" = terminal ]   # one authorization per Mac terminal, as native op
 }
 
 @test "the SSH agent socket follows the app's own setting, at the path ssh users already have" {
