@@ -22,7 +22,7 @@ you want to name a release for.
 
 ## Trust
 
-- trust: deviates: porthole container trusts Debian ca-certificates only (QUEUE NEW)
+- trust: deviates: QUEUE 286: container apps trust Debian ca-certificates only
 
 ## Conformance deviations
 
