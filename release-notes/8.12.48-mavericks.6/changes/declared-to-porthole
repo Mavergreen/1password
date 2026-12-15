@@ -1,0 +1,1 @@
+Declares its global shortcuts, menu-bar menu, locked state and staying open on Command-Q to Porthole, so they keep working after Porthole stops building them in.
